@@ -1,0 +1,44 @@
+{
+    "actorSpecification": 1,
+    "fields": {
+        "type": "object",
+        "required": ["submissionYear", "performanceFiscalYear", "supplierCode", "supplierName", "menuName", "factorType", "factor", "unit", "revision", "sourceUrl", "source"],
+        "properties": {
+            "submissionYear": { "type": "integer", "description": "Gregorian year when the emissions report is submitted." },
+            "performanceFiscalYear": { "type": "integer", "description": "Gregorian start year of the Japanese fiscal year underlying this factor." },
+            "supplierCode": { "type": ["string", "null"], "description": "Retail registration code, or null for a distribution operator." },
+            "supplierName": { "type": "string", "description": "Supplier name as published in Japanese." },
+            "menuName": { "type": ["string", "null"], "description": "Published menu or reference label, or null for an unlabeled supplier-wide value." },
+            "factorType": { "type": "string", "enum": ["basic", "adjusted"], "description": "Basic or adjusted emission factor." },
+            "factor": { "type": ["number", "null"], "description": "Published factor in tonnes of CO2 per kWh, or null when missing." },
+            "unit": { "type": "string", "description": "Published factor unit, t-CO2/kWh." },
+            "revision": { "type": ["string", "null"], "description": "Revision suffix from the official filename, or null when unversioned." },
+            "sourceUrl": { "type": "string", "format": "uri", "description": "Direct URL of the source Excel workbook." },
+            "source": { "type": "string", "description": "Source credit and processing attribution." }
+        }
+    },
+    "views": {
+        "overview": {
+            "title": "Overview",
+            "transformation": {
+                "fields": ["submissionYear", "performanceFiscalYear", "supplierCode", "supplierName", "menuName", "factorType", "factor", "unit", "revision", "sourceUrl", "source"]
+            },
+            "display": {
+                "component": "table",
+                "properties": {
+                    "submissionYear": { "label": "Submission year", "format": "number" },
+                    "performanceFiscalYear": { "label": "Performance fiscal year", "format": "number" },
+                    "supplierCode": { "label": "Registration code", "format": "text" },
+                    "supplierName": { "label": "Supplier name", "format": "text" },
+                    "menuName": { "label": "Menu or reference label", "format": "text" },
+                    "factorType": { "label": "Factor type", "format": "text" },
+                    "factor": { "label": "Factor", "format": "number" },
+                    "unit": { "label": "Unit", "format": "text" },
+                    "revision": { "label": "Workbook revision", "format": "text" },
+                    "sourceUrl": { "label": "Source workbook", "format": "link" },
+                    "source": { "label": "Source credit", "format": "text" }
+                }
+            }
+        }
+    }
+}

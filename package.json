@@ -1,0 +1,24 @@
+{
+  "name": "jp-electricity-emission-factors",
+  "version": "1.0.0",
+  "private": true,
+  "type": "module",
+  "description": "Retrieve Japanese electricity supplier CO2 emission factors from official government workbooks.",
+  "engines": { "node": ">=22" },
+  "main": "src/main.js",
+  "scripts": {
+    "start": "node src/main.js",
+    "test": "node --test"
+  },
+  "license": "Apache-2.0",
+  "dependencies": {
+    "apify": "^3.8.0",
+    "cheerio": "^1.2.0",
+    "exceljs": "^4.4.0"
+  },
+  "overrides": {
+    "@crawlee/core": { "minimatch": "^11.0.9" },
+    "get-uri": { "basic-ftp": "^6.2.6" },
+    "exceljs": { "uuid": "^11.1.1" }
+  }
+}

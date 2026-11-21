@@ -1,0 +1,13 @@
+{
+    "actorSpecification": 1,
+    "name": "jp-electricity-emission-factors",
+    "title": "Japan Electricity Supplier CO2 Emission Factors",
+    "description": "Retrieve official Japanese electricity supplier and menu-level CO2 emission factors with the reported fiscal year and workbook revision.",
+    "version": "1.0",
+    "buildTag": "latest",
+    "input": "./input_schema.json",
+    "storages": {
+        "dataset": "./dataset_schema.json"
+    },
+    "dockerfile": "../Dockerfile"
+}

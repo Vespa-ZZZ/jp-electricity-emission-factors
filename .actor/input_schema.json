@@ -1,0 +1,39 @@
+{
+    "title": "Japan electricity supplier CO2 emission factors",
+    "type": "object",
+    "schemaVersion": 1,
+    "properties": {
+        "submissionYears": {
+            "title": "Submission years",
+            "type": "array",
+            "description": "Gregorian submission years as integers, for example [2026, 2025]. Leave empty to retrieve the latest year with an official Excel workbook.",
+            "editor": "json",
+            "items": { "type": "integer", "minimum": 1900, "maximum": 9999 },
+            "prefill": []
+        },
+        "supplierNames": {
+            "title": "Supplier names",
+            "type": "array",
+            "description": "Optional partial supplier names, such as イーレックス. Matching applies Unicode NFKC normalization, ignores case and skips leading or trailing corporate designations such as 株式会社, (株), ㈱, and 有限会社. Each entry must include part of a supplier name. Leave the list empty to skip this filter.",
+            "editor": "stringList",
+            "items": { "type": "string", "minLength": 1 },
+            "prefill": []
+        },
+        "supplierCodes": {
+            "title": "Supplier registration codes",
+            "type": "array",
+            "description": "Optional retailer registration codes such as A0002. When both a code list and a name list are set, a supplier must match both. Leave empty to include unregistered distribution rows.",
+            "editor": "stringList",
+            "items": { "type": "string", "minLength": 1 },
+            "prefill": []
+        },
+        "factorTypes": {
+            "title": "Factor types",
+            "type": "array",
+            "description": "Factor types to return. Use basic for 基礎排出係数 and adjusted for 調整後排出係数. An empty list selects both.",
+            "editor": "json",
+            "items": { "type": "string" },
+            "prefill": ["basic", "adjusted"]
+        }
+    }
+}

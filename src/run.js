@@ -1,4 +1,5 @@
 import { setTimeout as delay } from 'node:timers/promises';
+import { pushDataWithinLimit } from './charging.js';
 import {
     discoverWorkbooks, filterRecords, INDEX_URL, parseInput, sanitize, selectWorkbooks, suggestSupplierNames,
 } from './source.js';
@@ -88,8 +89,17 @@ export async function runActor(input, { actor, fetchImpl = fetch, sleep = delay,
         const detail = suggestions.length ? ` Possible supplier names: ${suggestions.join(', ')}.` : '';
         warn(sanitize(`No supplier factors matched the input filters.${detail}`));
     }
+    let pushed = 0;
     for (let i = 0; i < rows.length; i += DATASET_BATCH_SIZE) {
-        await actor.pushData(rows.slice(i, i + DATASET_BATCH_SIZE));
+        const batch = rows.slice(i, i + DATASET_BATCH_SIZE);
+        const result = await pushDataWithinLimit(actor, batch);
+        if (result?.eventChargeLimitReached) {
+            pushed += result.chargedCount;
+            warn('Pay-per-event charge limit reached. Stopping dataset output.');
+            await actor.setValue?.('RUN_SUMMARY', { pushed, stopReason: 'spendingLimit' });
+            break;
+        }
+        pushed += batch.length;
     }
-    return rows.length;
+    return pushed;
 }

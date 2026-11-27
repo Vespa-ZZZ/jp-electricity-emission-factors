@@ -257,3 +257,27 @@ test('reports unavailable submission years without fetching any workbook', async
     await assert.rejects(runActor({ submissionYears: [2026, 2021] }, options), /2021.*Available years: 2026, 2025, 2024, 2023, 2022/);
     assert.deepEqual(sleeps, []);
 });
+
+test('prechecks the dataset item budget and allows non-PPE output', async () => {
+    const bytes = await fixtureWorkbook(latest);
+    for (const [isPayPerEvent, budget] of [[true, 1], [true, 0], [false, 0]]) {
+        const configureActor = (actor, records) => {
+            actor.getChargingManager = () => ({
+                getPricingInfo: () => ({ isPayPerEvent }),
+                calculateMaxEventChargeCountWithinLimit(event) {
+                    assert.equal(event, 'apify-default-dataset-item');
+                    return budget - records.length;
+                },
+            });
+        };
+        const { options, rows } = harness();
+        let summary;
+        options.actor.setValue = async (_, value) => { summary = value; };
+        configureActor(options.actor, rows);
+        options.fetchImpl = async (url) => new Response(url === INDEX_URL ? html : bytes);
+        const expected = isPayPerEvent ? budget : 8;
+        assert.equal(await runActor({}, options), expected);
+        assert.equal(rows.length, expected);
+        assert.equal(summary?.stopReason, isPayPerEvent ? 'spendingLimit' : undefined);
+    }
+});
